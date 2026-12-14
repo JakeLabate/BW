@@ -6,7 +6,14 @@ const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 /** Needed to build the public ingest URL an integration hands to a platform. */
 export const SUPABASE_URL = url;
 
+/** BrandWield lives in its own schema inside the shared auditbuilder project. */
+export const DB_SCHEMA = "brandwield";
+
+/** Edge function slugs carry a prefix so they never clash with the other apps in that project. */
+export const fnUrl = (name: string) => `${url}/functions/v1/bw-${name}`;
+
 export const supabase = createClient(url, key, {
+  db: { schema: DB_SCHEMA },
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 });
 
@@ -17,7 +24,7 @@ export async function fn<T = unknown>(
   method: "GET" | "POST" | "DELETE" = "POST",
 ): Promise<T> {
   const { data: { session } } = await supabase.auth.getSession();
-  const res = await fetch(`${url}/functions/v1/${name}`, {
+  const res = await fetch(fnUrl(name), {
     method,
     headers: {
       apikey: key,

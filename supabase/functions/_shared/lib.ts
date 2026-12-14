@@ -25,9 +25,13 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 
+/** BrandWield lives in its own schema inside the shared auditbuilder project. */
+const DB_SCHEMA = "brandwield";
+
 /** Service role client. Bypasses RLS, so only use it for provider_keys. */
 export function admin(): SupabaseClient {
   return createClient(SUPABASE_URL, SERVICE_KEY, {
+    db: { schema: DB_SCHEMA },
     auth: { persistSession: false },
   });
 }
@@ -36,6 +40,7 @@ export function admin(): SupabaseClient {
 export function asUser(req: Request): SupabaseClient {
   const authorization = req.headers.get("Authorization") ?? "";
   return createClient(SUPABASE_URL, ANON_KEY, {
+    db: { schema: DB_SCHEMA },
     global: { headers: { Authorization: authorization } },
     auth: { persistSession: false },
   });

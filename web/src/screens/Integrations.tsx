@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { fn, supabase, SUPABASE_URL } from "../lib/supabase";
+import { fn, fnUrl, supabase } from "../lib/supabase";
 import { useBrand } from "../lib/store";
 import type {
   Fact,
@@ -26,7 +26,7 @@ const SCHEDULES = [
   ["monthly", "Monthly"],
 ] as const;
 
-const ingestUrl = (token: string) => `${SUPABASE_URL}/functions/v1/ingest?t=${token}`;
+const ingestUrl = (token: string) => `${fnUrl("ingest")}?t=${token}`;
 
 export default function Integrations() {
   const { brand, sources, providers, facts, messages, runs, defs, modules, reload } = useBrand();
