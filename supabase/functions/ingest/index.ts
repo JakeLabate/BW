@@ -28,6 +28,7 @@ const json = (body: unknown, status = 200) =>
 
 const admin = () =>
   createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    db: { schema: "brandwield" },
     auth: { persistSession: false },
   });
 
