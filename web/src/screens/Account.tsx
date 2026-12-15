@@ -37,7 +37,7 @@ export default function Account() {
       <div className="head">
         <h1>Account</h1>
         <p>
-          BrandWield runs every collection and every draft through your own Anthropic key, so the
+          BrandWield runs every collection through your own Anthropic key, so the
           usage and the bill are yours.
         </p>
       </div>

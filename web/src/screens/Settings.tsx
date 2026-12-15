@@ -100,7 +100,7 @@ export default function Settings() {
       <div className="card" style={{ borderColor: "#f1c9c9" }}>
         <h3>Delete this brand</h3>
         <p className="sub">
-          Removes the record, every fact, every message and every draft. There is no undo.
+          Removes the record, every fact and every message. There is no undo.
         </p>
         <Notice kind="err">{destroy.error}</Notice>
         <div className="inline-form" style={{ marginTop: 10 }}>

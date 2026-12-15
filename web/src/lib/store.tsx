@@ -10,7 +10,6 @@ import {
 import { supabase } from "./supabase";
 import type {
   Brand,
-  ContentItem,
   Fact,
   FactHistory,
   FieldDef,
@@ -21,7 +20,6 @@ import type {
   ModuleStatus,
   Offer,
   Run,
-  Schedule,
   Source,
   SourceProvider,
 } from "./types";
@@ -56,9 +54,7 @@ interface BrandData {
   providers: SourceProvider[];
   gaps: Gap[];
   offers: Offer[];
-  content: ContentItem[];
   messages: Message[];
-  schedules: Schedule[];
   runs: Run[];
   loading: boolean;
   error: string | null;
@@ -85,9 +81,7 @@ const EMPTY: Omit<BrandData, "reload"> = {
   providers: [],
   gaps: [],
   offers: [],
-  content: [],
   messages: [],
-  schedules: [],
   runs: [],
   loading: true,
   error: null,
@@ -101,7 +95,7 @@ export function BrandProvider({ brandId, children }: { brandId: string; children
 
     const [
       brand, defs, groups, industries, facts, history, sources, providers,
-      gaps, offers, content, messages, schedules, runs,
+      gaps, offers, messages, runs,
     ] = await Promise.all([
       supabase.from("brands").select("*").eq("id", brandId).maybeSingle(),
       supabase.from("field_defs").select("*").order("sort"),
@@ -113,9 +107,7 @@ export function BrandProvider({ brandId, children }: { brandId: string; children
       supabase.from("source_providers").select("*").order("sort"),
       supabase.from("gaps").select("*").eq("brand_id", brandId).order("created_at", { ascending: false }),
       supabase.from("offers").select("*").eq("brand_id", brandId).order("created_at", { ascending: false }),
-      supabase.from("content_items").select("*").eq("brand_id", brandId).order("created_at", { ascending: false }),
       supabase.from("messages").select("*").eq("brand_id", brandId).order("received_at", { ascending: false }).limit(300),
-      supabase.from("schedules").select("*").eq("brand_id", brandId),
       supabase.from("runs").select("*").eq("brand_id", brandId).order("started_at", { ascending: false }).limit(25),
     ]);
 
@@ -126,7 +118,7 @@ export function BrandProvider({ brandId, children }: { brandId: string; children
       modules = (data as ModuleStatus[]) ?? [];
     }
 
-    const err = [brand, defs, groups, industries, facts, history, sources, providers, gaps, offers, content, messages, schedules, runs]
+    const err = [brand, defs, groups, industries, facts, history, sources, providers, gaps, offers, messages, runs]
       .map((r) => r.error?.message)
       .find(Boolean);
 
@@ -142,9 +134,7 @@ export function BrandProvider({ brandId, children }: { brandId: string; children
       providers: (providers.data as SourceProvider[]) ?? [],
       gaps: (gaps.data as Gap[]) ?? [],
       offers: (offers.data as Offer[]) ?? [],
-      content: (content.data as ContentItem[]) ?? [],
       messages: (messages.data as Message[]) ?? [],
-      schedules: (schedules.data as Schedule[]) ?? [],
       runs: (runs.data as Run[]) ?? [],
       loading: false,
       error: err ?? null,

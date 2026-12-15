@@ -49,14 +49,13 @@ export default function Brands() {
       <div className="head">
         <h1>Your brands</h1>
         <p>
-          A brand is one business. Everything BrandWield knows about it, and everything it writes for
-          it, hangs off this record.
+          A brand is one business. Everything BrandWield knows about it hangs off this record.
         </p>
       </div>
 
       {keyPresent === false && (
         <Notice kind="warn">
-          No Anthropic API key on your account yet, so collecting and generating will not run.{" "}
+          No Anthropic API key on your account yet, so AI collection will not run.{" "}
           <a href="#/account">Add one</a>.
         </Notice>
       )}

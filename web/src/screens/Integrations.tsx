@@ -1052,7 +1052,6 @@ function RunHistory({ runs }: { runs: { id: string; kind: string; status: string
                 typeof d.collected_posts === "number" && d.collected_posts
                   ? `${d.collected_posts} collected posts read` : null,
                 typeof d.gaps_found === "number" ? `${d.gaps_found} market gaps` : null,
-                typeof d.drafted === "number" ? `${d.drafted} drafts` : null,
               ].filter(Boolean);
               return (
                 <tr key={r.id}>

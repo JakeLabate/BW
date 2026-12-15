@@ -78,7 +78,7 @@ export default function MyBrand() {
         <h1>My Brand</h1>
         <p>
           Everything BrandWield knows about {b.name}, and where each piece came from. A value only
-          counts once you confirm it, and only confirmed values are allowed into content.
+          counts once you confirm it.
         </p>
       </div>
 
@@ -135,8 +135,7 @@ export default function MyBrand() {
             <div>
               <h2>Demand you are not serving</h2>
               <p className="sub tight">
-                Read out of the customer inbox. Approving one adds a real offer to this brand, which
-                the Generate tab can then announce.
+                Read out of the customer inbox. Approving one adds a real offer to this brand.
               </p>
             </div>
           </div>

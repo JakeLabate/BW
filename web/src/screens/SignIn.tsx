@@ -33,7 +33,7 @@ export default function SignIn() {
           </div>
           <p className="muted" style={{ marginTop: 10 }}>
             Brand intelligence for small businesses. Collect what is true about a business, keep it
-            in one structured record, and turn it into content that does not invent anything.
+            in one structured record, and see what is missing.
           </p>
         </div>
 

@@ -2,20 +2,18 @@ import { completeness, openGaps, proposedFacts, useBrand } from "../lib/store";
 import { timeAgo } from "../lib/ui";
 
 export default function Dashboard() {
-  const { brand, modules, facts, gaps, content, messages, runs } = useBrand();
+  const { brand, modules, facts, gaps, messages, runs } = useBrand();
   const b = brand!;
   const c = completeness(modules);
   const proposed = proposedFacts(facts);
   const profileGaps = openGaps(gaps, "profile");
   const marketGaps = openGaps(gaps, "market");
-  const queued = content.filter((x) => x.status === "queued" || x.status === "approved");
-  const drafts = content.filter((x) => x.status === "draft");
 
   return (
     <>
       <div className="head">
         <h1>{b.name}</h1>
-        <p>{b.one_liner ?? "The loop below is the whole product. Collect, store, spot the gaps, generate, publish."}</p>
+        <p>{b.one_liner ?? "Collect what is true about the business, store it, and spot what is missing."}</p>
       </div>
 
       <div className="grid three" style={{ marginBottom: 22 }}>
@@ -50,42 +48,15 @@ export default function Dashboard() {
           <div className="k">2. Store</div>
           <div className="t">My Brand</div>
           <div className="d">
-            {c.fieldsFilled} of {c.fieldsTotal} fields have a confirmed value. Nothing is used until you confirm it.
+            {c.fieldsFilled} of {c.fieldsTotal} fields have a confirmed value. Nothing counts until you confirm it.
           </div>
         </a>
-        <a className="node" href={`#/b/${b.id}/generate`}>
-          <div className="k">3. Generate</div>
-          <div className="t">Posts and campaigns</div>
-          <div className="d">{drafts.length} drafts written from confirmed facts only.</div>
-        </a>
-        <a className="node" href={`#/b/${b.id}/queue`}>
-          <div className="k">4. Publish</div>
-          <div className="t">The queue</div>
-          <div className="d">{queued.length} approved and scheduled on your cadence.</div>
-        </a>
-      </div>
-
-      <div className="grid two" style={{ marginTop: 14 }}>
-        <a className="node card gap" href={`#/b/${b.id}/brand`} style={{ textDecoration: "none", color: "inherit", background: "var(--amber-soft)", borderColor: "var(--amber-line)" }}>
-          <div className="k" style={{ color: "var(--amber)", fontSize: 11.5, letterSpacing: "0.09em", textTransform: "uppercase", fontWeight: 600 }}>
-            Profile gap
-          </div>
-          <div className="t" style={{ fontFamily: "var(--display)", fontSize: 17, fontWeight: 600, margin: "3px 0 5px" }}>
-            {profileGaps.length} required fields still empty
-          </div>
-          <div className="d small">
-            They live on My Brand under Needs attention, where you see them and fill them in the same place.
-          </div>
-        </a>
-        <a className="node card gap" href={`#/b/${b.id}/brand`} style={{ textDecoration: "none", color: "inherit", background: "var(--amber-soft)", borderColor: "var(--amber-line)" }}>
-          <div className="k" style={{ color: "var(--amber)", fontSize: 11.5, letterSpacing: "0.09em", textTransform: "uppercase", fontWeight: 600 }}>
-            Market gap
-          </div>
-          <div className="t" style={{ fontFamily: "var(--display)", fontSize: 17, fontWeight: 600, margin: "3px 0 5px" }}>
-            {marketGaps.length} things customers keep asking for
-          </div>
-          <div className="d small">
-            Read out of {messages.filter((m) => m.direction === "inbound").length} customer messages. They sit on My Brand, above the fields they would change.
+        <a className={`node${profileGaps.length + marketGaps.length ? " gap" : ""}`} href={`#/b/${b.id}/brand`}>
+          <div className="k">3. Spot the gaps</div>
+          <div className="t">Needs attention</div>
+          <div className="d">
+            {profileGaps.length} required fields still empty. {marketGaps.length} things customers keep
+            asking for, read out of {messages.filter((m) => m.direction === "inbound").length} customer messages.
           </div>
         </a>
       </div>
@@ -132,7 +103,6 @@ function summarise(detail: Record<string, unknown>) {
   if (typeof detail.pages_read === "number") bits.push(`${detail.pages_read} pages read`);
   if (typeof detail.proposed === "number") bits.push(`${detail.proposed} facts proposed`);
   if (typeof detail.gaps_found === "number") bits.push(`${detail.gaps_found} gaps`);
-  if (typeof detail.drafted === "number") bits.push(`${detail.drafted} drafts`);
   if (Array.isArray(detail.pages_failed) && detail.pages_failed.length) {
     bits.push(`${detail.pages_failed.length} pages blocked`);
   }

@@ -10,8 +10,6 @@ import Brands from "./screens/Brands";
 import Dashboard from "./screens/Dashboard";
 import MyBrand from "./screens/MyBrand";
 import Integrations from "./screens/Integrations";
-import Generate from "./screens/Generate";
-import Queue from "./screens/Queue";
 import Settings from "./screens/Settings";
 import Account from "./screens/Account";
 
@@ -105,8 +103,6 @@ const NAV: Array<{ key: string; label: string }> = [
   { key: "home", label: "Overview" },
   { key: "brand", label: "My Brand" },
   { key: "integrations", label: "Integrations" },
-  { key: "generate", label: "Generate" },
-  { key: "queue", label: "Queue" },
   { key: "settings", label: "Settings" },
 ];
 
@@ -114,13 +110,11 @@ const SCREENS: Record<string, ComponentType> = {
   home: Dashboard,
   brand: MyBrand,
   integrations: Integrations,
-  generate: Generate,
-  queue: Queue,
   settings: Settings,
 };
 
 function BrandShell({ tab }: { tab: string }) {
-  const { brand, loading, error, facts, gaps, content, sources } = useBrand();
+  const { brand, loading, error, facts, gaps, sources } = useBrand();
 
   if (loading && !brand) {
     return (
@@ -148,7 +142,6 @@ function BrandShell({ tab }: { tab: string }) {
       hot: true,
     },
     integrations: { n: sources.length },
-    queue: { n: content.filter((c) => c.status === "draft").length, hot: true },
   };
 
   const Screen = SCREENS[tab] ?? Dashboard;
@@ -156,10 +149,6 @@ function BrandShell({ tab }: { tab: string }) {
   return (
     <div className="layout">
       <nav className="side">
-        <div className="side-brand">
-          <span className="swatch" style={{ background: brand.primary_color ?? "var(--violet)" }} />
-          <span className="name">{brand.name}</span>
-        </div>
         {NAV.map((item) => {
           const c = counts[item.key];
           return (

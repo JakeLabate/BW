@@ -3,8 +3,6 @@ export type FactStatus = "proposed" | "confirmed" | "rejected";
 export type GapKind = "profile" | "market";
 export type GapStatus = "open" | "snoozed" | "dismissed" | "resolved";
 export type OfferStatus = "proposed" | "approved" | "rejected" | "live";
-export type ContentStatus = "draft" | "approved" | "queued" | "published" | "archived";
-export type Platform = "facebook" | "linkedin" | "instagram" | "x" | "email" | "blog";
 
 export interface Brand {
   id: string;
@@ -127,31 +125,6 @@ export interface Offer {
   created_at: string;
 }
 
-export interface ContentItem {
-  id: string;
-  brand_id: string;
-  campaign_id: string | null;
-  platform: Platform;
-  title: string | null;
-  body: string;
-  hashtags: string | null;
-  status: ContentStatus;
-  scheduled_for: string | null;
-  published_at: string | null;
-  grounded_in: string[];
-  created_at: string;
-}
-
-export interface Schedule {
-  id: string;
-  brand_id: string;
-  platform: Platform;
-  days_of_week: number[];
-  time_of_day: string;
-  timezone: string;
-  active: boolean;
-}
-
 export interface Run {
   id: string;
   brand_id: string;
@@ -163,7 +136,6 @@ export interface Run {
   finished_at: string | null;
 }
 
-export const PLATFORMS: Platform[] = ["linkedin", "facebook", "instagram", "x", "email", "blog"];
 
 export const SOURCE_LABEL: Record<SourceKind, string> = {
   owner_input: "Owner input",
@@ -175,7 +147,7 @@ export const SOURCE_LABEL: Record<SourceKind, string> = {
 export const CATEGORY_LABEL: Record<ProviderCategory, string> = {
   web: "Your website",
   inbox: "Client communication",
-  social: "Social and publishing",
+  social: "Social",
   reviews: "Reviews and listings",
   owner: "What only you know",
   ai: "Inference",
